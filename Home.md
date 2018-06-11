@@ -1,7 +1,15 @@
-# Yadriggy --- a hemi-parasitic DSL framework for Ruby
+# Yadriggy -- a hemi-parasitic DSL framework for Ruby
 
-This framework comes with an example DSL.
+Ruby is known as a cradle of embedded DSLs.  Although the code of typical DSLs embedded in Ruby is executed
+by the Ruby VM, this framework helps the embedded DSL code run by its dedicated execution engine such as
+an interpreter or native hardware.  Yadriggy provides a method for reifying a lambda expression or a method body.
+You can write a program that receives a lambda expression or a method, reify it to obtain its abstract syntax tree,
+and execute it.
 
-## Yadrigy-C
+## Himi-parasitic DSLs
 
-A C-like DSL embedded in Ruby, which is for computation offloading by translation into C or OpenCL.
+This framework comes with example DSLs.
+
+### Yadrigy-C
+
+A C-like DSL embedded in Ruby, which is for computation offloading by translating the DSL code into C or OpenCL code.
