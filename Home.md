@@ -10,6 +10,6 @@ and execute it as DSL code with different semantics from Ruby.
 
 This framework comes with example DSLs.
 
-### Yadrigy-C
+### [Yadriggy-C](https://github.com/csg-tokyo/yadriggy/wiki/Yadriggy-C)
 
 A C-like DSL embedded in Ruby, which is for computation offloading by translating the DSL code into C or OpenCL code.
