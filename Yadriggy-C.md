@@ -1,1 +1,1 @@
-# Yadriggy-C
+An embedded DSL similar to the C language.
