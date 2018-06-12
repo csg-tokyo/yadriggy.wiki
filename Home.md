@@ -4,7 +4,7 @@ Ruby is known as a cradle of embedded DSLs.  Although the code of typical DSLs e
 by the Ruby VM, this framework helps the embedded DSL code run by its dedicated execution engine such as
 an interpreter or native hardware.  Yadriggy provides a method for reifying a lambda expression or a method body.
 You can write a program that receives a lambda expression or a method, reify it to obtain its abstract syntax tree,
-and execute it as DSL code with different semantics from Ruby.
+and execute it as DSL code with semantics different from Ruby.
 
 ## Himi-parasitic DSLs
 
