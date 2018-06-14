@@ -15,7 +15,7 @@ language constructs are available and the DSL code is _statically typed_.  Neith
 The code has to be written with C-like language constructs such as
 functions and arrays but pointers are not supported.
 
-## Examples
+## Example
 
 The following program is an example:
 
@@ -87,7 +87,7 @@ Either symbols, arrays, or hashes are not valid.
 
 ## Type declaration
 
-The return type is specified by `!` following a type name.
+The return type is specified by `!` followed by a type name.
 It has to be written at the same line as `def`'s.
 The parameter types has to be declared in the next line by `typedecl`.
 
@@ -116,11 +116,40 @@ an array access such as `a[i]` and assignment to an array such as
 `if-elsif-else` and `while` statements are available.
 Ternary if (`?:`) and `if` modifier are also available.
 
-`for` statement is also supported but the range has to be a range literal in integer.
+`for` statement is also supported but the range has to be a range literal in integer.  For example,
 
-.times
+```ruby
+for i in 0...n
+  b[i] = a[i] + 1
+end
+```
+
+is valid.  `...` and `..` are supported.  The operands have to be
+an integer literal or variable.  An array cannot be used as a range.
+
+For looping, the `times` method is available when the receiver is
+an integer literal or variable.  The example above can be
+also written as follows:
+
+```ruby
+n.times do |i|
+  b[i] = a[i] + 1
+end
+```
+
+Althoguh it seems that the block is passed to `times` as in Ruby,
+`times` is a special form in this DSL;
+`yield` or `Proc` is not available.
+The call to the `times` method is translated into a `for` statement
+in C.
 
 ## Array
+
+An array object cannot be created in the DSL.
+All the array objects used in the DSL code have to be created
+in Ruby code and explicitly passed as an argument
+to a function written in the DSL.
+
 
 ## Builtin functions
 
