@@ -1,4 +1,6 @@
 An embedded DSL similar to the C language.
+This DSL code is translated into C (or OpenCL) code before running
+to obtain better performance.
 
 ## Overview
 
@@ -59,7 +61,7 @@ explicitly returned by the `return` statement.
 Note that the DSL performs simple type inference.  Thus, you do
 not have to explicitly specify all the types.
 
-For more examples, see [this page](C-Examples).
+For more examples, see [examples](Yadriggy-C-Examples).
 
 ## Types
 
@@ -148,17 +150,150 @@ in C.
 An array object cannot be created in the DSL.
 All the array objects used in the DSL code have to be created
 in Ruby code and explicitly passed as an argument
-to a function written in the DSL.
+to a function written in the DSL.  The elements of the arrays are
+shared among Ruby code and the DSL code.
+Such an array is not a regular array object; it has to be
+an instance of `IntArray`, `FloatArray`, or `Float32Array`.
+The following code is an example:
 
+```ruby
+arr = IntArray.new(5)
+arr[0] = 1
+puts Yadriggy::C.run { return foo(arr) }
+puts a_out.to_a
+```
 
-## Builtin functions
+The `IntArray` object is passed to the DSL code at the 3rd line.
+The elements of an `IntArray` object can be accessed through `[]`
+as the elements of a regular array.
+They are converted into a regualr array by the `to_a` method.
 
-native: and foreign:
+## Built-in functions
+
+The DSL code can call a function contained in the C libraries.
+
+```ruby
+def exp(f)
+  typedecl f: Float, foreign: Float
+  Math.exp(f)
+end
+```
+
+If `typedecl` has an argument `foreign:`, a call to the function
+(for example, `exp`) is translated into a call to the corresponding C function with the same name.
+The return type is specified by `foreign:` (for example, `Float`).
+Since the function body is ignored, it can be blank but
+writing the implementation in Ruby is useful to express the
+behavior of the function.
+It also allows a call to the function as a Ruby method.
+
+Specifying the function body in C by a string literal is also possible.
+
+```ruby
+def current_time() ! Int
+  typedecl native: "struct timespec time;\n\
+clock_gettime(CLOCK_MONOTONIC, &time);\n\
+return time.tv_sec * 1000000 + time.tv_nsec / 1000;"
+  Time.now * 1000000
+end
+```
+
+If `typedecl` has an argument `native:`, the function body is
+specified by the string literal given by this argument.
+The function body written in Ruby
+
+```ruby
+  Time.now * 1000000
+```
+
+is ignored.  It can be blank.
 
 ## Object orientation
 
-Object orientation is not supported.
+Object orientation is not supported since this DSL is a C-like
+language.
 The object creation by `new`, instance variables such as `@field`,
 or class variables such as `@@cvar` are not supported.
 
+However, a function body written in the DSL can read an instance variable
+as well as free variables and `self`.
+It is not permitted to assign a new
+value to the instance variable or free variables.
+The value of the instance variable is treated as a constant value
+and thus its copy is embedded into the generated C code.
+When a method is invoked on that value, a method call is translated into
+a direct invocation of the method that value provides.
+
+
 ## Compile and run
+
+The simplest way to run the DSL code is to call `Yadriggy::C.run`:
+
+```ruby
+Yadriggy::C.run { return fib(32) }
+```
+
+This translates the DSL code in the block into C code, compiles it,
+and runs it.
+The method invoked in the body is also part of the DSL code.
+The method is considered as a function defined in that DSL code.
+
+When the DSL code is repeatedly called with a different argument,
+define a class inheriting from `Yadriggy::C::Program`.
+Suppose that we define the `Fib` class as such a class.
+Then,
+
+```ruby
+m = Fib.compile('CFib', 'fib', './tmp')
+```
+
+This translates all the public methods in the `Fib` class
+into C functions and compiles them.
+All the arguments are optional.
+The `compile` method generates a shared library
+named `libfib.so` (after the second argument `'fib'`).
+Then it returns a `Module` object where the Ruby methods
+for invoking the C functions are defined.
+For example,
+
+```ruby
+puts m.fib(32)
+```
+
+this invokes the `fib` function written in the `Fib` class.
+All the generated files during the compilation are stored in `./tmp`.
+
+If the first argument to `compile` is not nil,
+then it generates a Ruby program to load the library later.
+When the program is executed,
+the module named by the first argument `CFib` is defined.
+It contains the Ruby methods for invoking the C functions.
+
+For complete source code,
+see [examples](Yadriggy-C-Examples).
+
+## Built-in functions
+
+In the `Yadriggy::C::Program`, the following functions
+are defined and available in its subclasses:
+
+name | description
+-----|---
+printf(format, ...) | the `printf` function in the standard C library.
+current_time() | gets the current time in msec.  The return type is `Int`.
+sqrtf(f) | gets the square root of `f` in the single precision.
+sqrt(f) | gets the square root of `f` in the double precision.
+expf(f)| gets the base-e exponential of `f` in the single precision.
+exp(f) | gets the base-e exponential of `f` in the double precision.
+logf(f) | gets the the natural logarithm of `f` in the single precision.
+log(f) | gets the the natural logarithm of `f` in the double precision.
+
+
+## Header file
+
+`Yadriggy::C::Config` specifies various settings.
+To add a header file to the generated C code,
+
+```ruby
+Yadriggy::C::Config::Headers << '#include <stdlib.h>'
+```
