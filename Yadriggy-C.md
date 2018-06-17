@@ -168,7 +168,7 @@ The elements of an `IntArray` object can be accessed through `[]`
 as the elements of a regular array.
 They are converted into a regualr array by the `to_a` method.
 
-## Built-in functions
+## Foreign function calls
 
 The DSL code can call a function contained in the C libraries.
 
