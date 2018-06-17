@@ -240,6 +240,7 @@ The method is considered as a function defined in that DSL code.
 
 When the DSL code is repeatedly called with a different argument,
 define a class inheriting from `Yadriggy::C::Program`.
+Its constructor must not take any arguments.
 Suppose that we define the `Fib` class as such a class.
 Then,
 
