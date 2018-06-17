@@ -15,7 +15,7 @@ This framework comes with example DSLs.
 A C-like DSL embedded in Ruby, which is for computation offloading by translating the DSL code into C or OpenCL code.
 
 
-### Reference
+## Reference
 
 The idea of the reification provided by Yadriggy was proposed here:
 
