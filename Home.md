@@ -13,3 +13,12 @@ This framework comes with example DSLs.
 ### [Yadriggy-C](https://github.com/csg-tokyo/yadriggy/wiki/Yadriggy-C)
 
 A C-like DSL embedded in Ruby, which is for computation offloading by translating the DSL code into C or OpenCL code.
+
+
+### Reference
+
+The idea of the reification provided by Yadriggy was proposed here:
+
+- Shigeru Chiba, YungYu Zhuang, Maximilian Scherr, "Deeply Reifying
+Running Code for Constructing a Domain-Specific Language", PPPJ'16,
+Article No. 1, ACM, August 2016.
