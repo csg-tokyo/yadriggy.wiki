@@ -168,6 +168,16 @@ The elements of an `IntArray` object can be accessed through `[]`
 as the elements of a regular array.
 They are converted into a regualr array by the `to_a` method.
 
+The following methods on the array objects are available in Ruby
+(they are not available within the DSL code):
+
+Methods available in Ruby | description
+--|--
+to_a() | returns an `Array` object containing the elements.
+size() | returns the number of the elements.
+length() | returns the number of the elements.
+set_values | sets the `i`-th element to the value of the given block `{|i| ... }`.
+
 ## Foreign function calls
 
 The DSL code can call a function contained in the C libraries.
@@ -245,7 +255,7 @@ Suppose that we define the `Fib` class as such a class.
 Then,
 
 ```ruby
-m = Fib.compile('CFib', 'fib', './tmp')
+m = Fib.compile('CFib', 'fib', dir: './tmp')
 ```
 
 This translates all the public methods in the `Fib` class
