@@ -115,6 +115,11 @@ an array access such as `a[i]` and assignment to an array such as
 
 ## Statements
 
+Unlike Ruby, when a function returns a value, it has to be
+explicitly returend by the `return` statement.
+The resulting value of the last-executed expression is not
+considered as a return value.
+
 `if-elsif-else` and `while` statements are available.
 Ternary if (`?:`) and `if` modifier are also available.
 
