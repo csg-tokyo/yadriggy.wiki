@@ -59,7 +59,7 @@ The main part of this method is the call to `assertion`:
 res = assertion(reason, block)
 ```
 
-`assertion` returns the result of executing the assertion.
+`assertion` returns the result of evaluating the assertion.
 The first argument `reason` is the object where the detailed logs
 of the evaluation of the assertion will be recorded.
 The second argument `block` is a block containing the assertion.
@@ -82,7 +82,9 @@ and their values.
 
 For example, `reason.results[reason.ast]` returns an array.
 The first element is the source code for `ast` while the second element is
-the value that `ast` evaluates to.  So,
+the value that `ast` evaluates to.  So, when the value of a sub expression
+is a large object, instead of doing `reason.show`,
+you can inspect the value as follows:
 
 ```ruby
 ast = reason.ast
@@ -94,7 +96,7 @@ results[ast.left][1]      # the value of the left operand
 results[ast.right][1]     # the value of the left operand
 
 # If ast is a unary expression
-results[ast.operand][1]   # the value of the left operand
+results[ast.operand][1]   # the value of the operand
 
 # If ast is a method call
 results[ast.receiver][1]  # the value of the receiver
