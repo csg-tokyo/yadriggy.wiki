@@ -7,7 +7,7 @@ to obtain better performance.
 This DSL is used to offload computation from the Ruby VM.
 The code for the offloaded computation is written in this DSL
 but embedded in Ruby code.
-At runtime, the DSL processor locates the DSl code in the Ruby source code.
+At runtime, the DSL processor locates the DSL code in the Ruby source code.
 It is parsed, translated into C code, compiled into binary
 on the fly by an external C compiler, and run through ruby-ffi.
 
