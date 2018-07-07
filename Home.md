@@ -14,6 +14,9 @@ This framework comes with example DSLs.
 
 A C-like DSL embedded in Ruby, which is for computation offloading by translating the DSL code into C or OpenCL code.
 
+### [PowerAssert](https://github.com/csg-tokyo/yadriggy/wiki/Yadriggy-PowerAssert)
+
+A power-assert library built with Yadriggy.
 
 ## Reference
 
