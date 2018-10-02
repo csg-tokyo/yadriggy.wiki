@@ -18,6 +18,10 @@ A C-like DSL embedded in Ruby, which is for computation offloading by translatin
 
 A power-assert library built with Yadriggy.
 
+### [Syntax checker](https://github.com/csg-tokyo/yadriggy/wiki/Yadriggy-Syntax)
+
+A syntax checker for DSLs implemented with Yadriggy.
+
 ## Reference
 
 The idea of the reification provided by Yadriggy was proposed here:
