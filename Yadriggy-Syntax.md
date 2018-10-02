@@ -73,7 +73,7 @@ The syntax checker supports several kinds of constraints.
 | hash literal | the attributes of the AST node satisfies the given constraints. |
 | `nil`      | the AST node does never exist. |
 | _c1_ `+` _c2_ | Both constraints _c1_ and _c2_ are satisfied. |
-| _c1_ `|` _c2_ | Ordered choice.  Either _c1_ or _c2_ is satisfied.<br/> _c1_ is tested first. |
+| _c1_ `\|` _c2_ | Ordered choice.  Either _c1_ or _c2_ is satisfied.<br/> _c1_ is tested first. |
 
 ### Type name
 
@@ -135,7 +135,7 @@ with an ordered choice operator `|`.
 | array literal | the attribute is an array and the elements match the constraint. |
 | type name | the attribute is a value of that type. |
 | `(` _c_ `)`  | the constraint _c_ is optional.  The attribute is `nil` or  satisfies _c_. |
-| _c1_ `|` _c2_  | ordered choice.  The attribute satisfies either _c1_ or _c2_. |
+| _c1_ `\|` _c2_  | ordered choice.  The attribute satisfies either _c1_ or _c2_. |
 
 The constraint surrounded with parentheses specifies that
 it is optional; the attribute is `nil` or it satisfies that
@@ -245,9 +245,9 @@ It also have to satisfy the constraint for that type.
 For example,
 
 ```ruby
-Unary      <= { op: Symbol, operand: Name }
+Unary        <= { op: Symbol, operand: Name }
 VariableCall <= Name
-Reserved   <= nil
+Reserved     <= nil
 ```
 
 This syntax rules specifies that the operand of
