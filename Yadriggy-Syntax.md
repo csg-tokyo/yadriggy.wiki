@@ -42,6 +42,40 @@ for the reserved word `nil`.  The `check` method receives such an
 abstract syntax tree and determines whether it is syntactically
 valid or not.
 
+The following is a somewhat larger example:
+
+```ruby
+syn = Yadriggy::define_syntax do
+  Binary <= { op: :+ | :-, left: expr, right: expr }
+  expr = Binary | Number
+  Block  <= { body: expr }
+end
+```
+
+`expr` is not an AST-node type but a user type described later.
+This accepts only addition and subtraction expressions with
+numbers as their operands.  It is compatible to the BNF definition
+below:
+
+```
+binary : expr '+' expr | expr '-' expr
+expr   : binary | number
+block  : expr
+```
+
+Note that the syntax rules above are not used for parsing.
+They are used for checking the validity.
+Hence their ambiguity does not matter.  See the results
+of the syntax checking:
+
+```ruby
+syn.check(Yadriggy::reify { 1 }.tree)           # true
+syn.check(Yadriggy::reify { 1 + 2 }.tree)       # true
+syn.check(Yadriggy::reify { 1 + 2 - 3 }.tree)   # true
+syn.check(Yadriggy::reify { 1 * 2 - 3 }.tree)   # false
+syn.check(Yadriggy::reify { 1 + a }.tree)       # false
+```
+
 ## Syntax rules
 
 A syntax rule is written in a hemi-parasitic DSL that is also
