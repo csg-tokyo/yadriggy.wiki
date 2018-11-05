@@ -47,7 +47,7 @@ The following is a somewhat larger example:
 ```ruby
 syn = Yadriggy::define_syntax do
   Binary <= { op: :+ | :-, left: expr, right: expr }
-  expr = Binary | Number
+  expr   <= Binary | Number
   Block  <= { body: expr }
 end
 ```
