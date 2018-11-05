@@ -186,12 +186,14 @@ It takes the following forms:
 | [_c0_, _c1_]   | the first element matches _c0_ and the rest of<br/> the elements match _c1_. |
 | [_c0_, _c1_, _c2_] | the first two elements match _c0_ and _c1_,<br/> respectively.  The rest of the elements match _c2_. |
 | [_c1_ * _c2_] | Each array element is an array with two AST nodes.<br/>  The first element of each array element matches _c1_ and <br/>the second element matches _c2_. |
+| c              | the array contains a single element.  It matches _c_. |
 
 The followings are examples.
 
 ```ruby
 Exprs       <= { expressions: [ Binary ] }
 HashLiteral <= { pairs: [ Label * Number ] }
+Return      <= { values: Number }
 ```
 
 An `Exprs` node has the attribute `expressions` and this attribute
@@ -199,6 +201,9 @@ has to be an array of `Binary` nodes.
 The `pairs` attribute of a `HashLiteral` node has to be an array.
 Each element of this array has to be an array whose first element
 is a `Label` node and whose second element is a `Number` object.
+The `values` attribute of a `Return` node is an array but the
+constraint above specifies that the size of the array is one
+and its element is a `Number` node.
 
 ### User type
 
