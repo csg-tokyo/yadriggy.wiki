@@ -6,7 +6,7 @@ an interpreter or native hardware.  Yadriggy provides a method for reifying a la
 You can write a program that receives a lambda expression or a method, reify it to obtain its abstract syntax tree,
 and execute it as DSL code with semantics different from Ruby.
 
-Yadriggy reads the source code when it constructs an abstract syntax tree.
+Yadriggy reads the source code from a file when it constructs an abstract syntax tree.
 It works even when the source code is written on Pry or IRuby unless
 a syntax error occurs.
 
