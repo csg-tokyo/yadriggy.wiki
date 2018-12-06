@@ -10,6 +10,11 @@ and execute it as DSL code with semantics different from Ruby.
 
 This framework comes with example DSLs.
 
+### [Yadriggy-Py](https://github.com/csg-tokyo/yadriggy/wiki/Yadriggy-Py)
+
+A Python-like DSL embedded in Ruby.  It is a front-end of PyCall Ruby for
+exploiting a Python library from Ruby.
+
 ### [Yadriggy-C](https://github.com/csg-tokyo/yadriggy/wiki/Yadriggy-C)
 
 A C-like DSL embedded in Ruby, which is for computation offloading by translating the DSL code into C or OpenCL code.
