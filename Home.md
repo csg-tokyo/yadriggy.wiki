@@ -1,4 +1,4 @@
-# Yadriggy -- a hemi-parasitic DSL framework for Ruby
+# Yadriggy -- an embedded DSL framework for Ruby
 
 Ruby is known as a cradle of embedded DSLs.  Although the code of typical DSLs embedded in Ruby is executed
 by the Ruby VM, this framework helps the embedded DSL code run by its dedicated execution engine such as
@@ -10,7 +10,7 @@ Yadriggy reads the source code from a file when it constructs an abstract syntax
 It works even when the source code is written on Pry or IRuby unless
 a syntax error occurs.
 
-## Hemi-parasitic DSLs
+## Sample DSLs
 
 This framework comes with example DSLs.
 
