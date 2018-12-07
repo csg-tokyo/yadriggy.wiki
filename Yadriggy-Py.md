@@ -1,11 +1,11 @@
 An embedded DSL similar to the Python language.
 It is a front-end of PyCall Ruby;
-this DSL code is translated into Python code and sent to the Python 3
+this DSL code is translated into Python code and sent to the Python
 interpreter for execution.
 
 This DSL was designed for using Python libraries from Ruby
 as easy as possible, ideally, by just copying a sample program written in Python.
-So the DSL code might look like Python code.
+So the DSL code might look like Python code.
 This is a deliberate design.
 The DSL code is not normal Ruby code;
 it is syntactically valid but it cannot be interpreted as normal Ruby code.
@@ -14,8 +14,8 @@ It is executed with different semantics from Ruby's.
 ## Overview
 
 This DSL allows programmers to write a Python-like code
-in Ruby and execute it by the Python 3 interpreter.
-The Python interpreter is invoked by command `python3`.
+in Ruby and execute it by the Python interpreter.
+The Python interpreter is invoked by command `python`.
 To change this command, set the environment variable `PYTHON`
 to an appropriate command name.
 
