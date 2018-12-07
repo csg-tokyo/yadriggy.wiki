@@ -256,10 +256,25 @@ A dictionary is expressed by a hash literal.
 ```ruby
 Yadriggy::Py::run do
   h = { 'one' => 1, 'two' => 2 }
-  g = { one: 1, two: 2 }
+  g = { 'one': 1, 'two': 2 }
   h['one'] + g['two']
 end
 ```
+
+Note that a dictionary key on the left of `:` is not a label
+but a value in Python.  So,
+
+```ruby
+Yadriggy::Py::run do
+  key1 = 'one'
+  key2 = 'two'
+  h = { key1: 1, key2: 2 }
+  h['one']
+end
+```
+
+The dictionary `h` has two entries and the first key is `'one'` and the second
+key is `'two'`.  They are not `'key1'` or `'key2'`.
 
 ### Others
 
