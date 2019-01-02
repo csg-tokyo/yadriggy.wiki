@@ -31,6 +31,58 @@ A power-assert library built with Yadriggy.
 
 A syntax checker for DSLs implemented with Yadriggy.
 
+### [AST walker](https://github.com/csg-tokyo/yadriggy/wiki/Yadriggy-Walker)
+
+A tree walker for the abstract syntax trees (ASTs) of Yadriggy,
+or an implementation of Visitor pattern.
+
+## API
+
+The following methods are the entry point of Yadriggy.
+
+#### - Yadriggy::reify(proc=nil)
+
+This gets the abstract syntax tree (AST) of the given procedure `proc`.
+If `proc` is nil, the block argument is converted into an abstract
+syntax tree.  The returned `ASTree` object is a container holding
+not only the AST but also other data.  To get an AST, call `ASTree#tree`
+on the `ASTree` object.
+
+```ruby
+require 'yadriggy'
+
+f = ->(x) { x + 1 }
+p Yadriggy::reify(f)
+p Yadriggy::reify { 1 + 2 }
+```
+
+#### - Yadriggy::ASTree#reify(proc=nil)
+
+This gets the abstract syntax tree (AST) as `Yadriggy::reify` does.
+However, it memoises all the ASTs obtained before and avoids constructing
+multiple copies of an AST.  `reify` always returns a unique copy of
+AST for each procedure given to `reify`.  This method does not
+receive a block argument.
+
+```ruby
+require 'yadriggy'
+
+ast = Yadriggy::reify { 1 + 2 }
+f = ->(x) { x + 1 }
+ast2 = ast.reify(f)
+ast3 = ast.reify(f)
+p ast2 == ast3
+```
+
+#### - Yadriggy::reset_pry
+
+This discards the code given to Pry before.  This is effective only when
+Ruby is running with Pry or Jupyter IRuby.
+
+Yadriggy stops working after the code with a syntax error is given
+to Pry or IRuby.  To restart Yadriggy, you have to call
+`Yadriggy::reset_pry`.
+
 ## Reference
 
 The idea of the reification provided by Yadriggy was proposed here:
