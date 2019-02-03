@@ -1,6 +1,8 @@
 An embedded DSL similar to the C language.
 This DSL code is translated into C (or OpenCL) code before running
 to obtain better performance.
+In other words, this is an easy way to write a C function called from Ruby
+through the FFI (foreign function interface).
 
 ## Overview
 
