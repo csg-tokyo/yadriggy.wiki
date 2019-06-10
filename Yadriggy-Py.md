@@ -276,6 +276,37 @@ end
 The dictionary `h` has two entries and the first key is `'one'` and the second
 key is `'two'`.  They are not `'key1'` or `'key2'`.
 
+### `with` statement
+
+The `with` statement is written as follows:
+
+```ruby
+Yadriggy::Py::run do
+  with open('foo.txt') => f do
+    print(f.read())
+  end
+end
+```
+
+This code is equivalent to the following Python code:
+
+```python
+with open('foo.txt') as f:
+  print(f.read())
+```
+
+The `with` keyword can be followed by multiple expressions.
+For example, the following Ruby code is valid:
+
+```ruby
+Yadriggy::Py::run do
+  with open('foo.txt') => f, open('bar.txt') => b do
+    print(f.read())
+    print(b.read())
+  end
+end
+```
+
 ### Others
 
 Some kinds of code have to be written in a different style from Python.
