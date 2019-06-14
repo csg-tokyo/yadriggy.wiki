@@ -349,6 +349,15 @@ r = py_run { -(3 + 4) }    # r == -7
 
 This works since `Yadriggy::Py::run` is a normal Ruby method and takes a normal Ruby block.
 
+To change the Python interpreter, set the environment variable `PYTHON`.
+For example,
+
+```
+export PYTHON=/usr/local/bin/python3
+```
+
+This tells PyCall Ruby to use `python3`.
+
 ## Comparison
 
 This DSL works as a front end of PyCall Ruby.
