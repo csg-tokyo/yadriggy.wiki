@@ -321,7 +321,7 @@ Some kinds of code have to be written in a different style from Python.
 | `None`  | `None`  | `x = None`  |
 | `!`     | `not`   | `!true`     |
 | `&&`    | `and`   | `x > 3 && y > 2` |
-| `||`    | `or`    | `x > 3 || y > 2` |
+| `\|\|`    | `or`    | `x > 3 \|\| y > 2` |
 | `.in`   | `in`    | `x .in [1, 2, 3]`|
 |         |         | `x.in([1, 2, 3])`|
 | `.not_in` | `not in` | `x .not_in [1, 2, 3]`|
