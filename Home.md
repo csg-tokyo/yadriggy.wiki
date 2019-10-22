@@ -85,6 +85,10 @@ to Pry or IRuby.  To restart Yadriggy, you have to call
 
 ## Reference
 
+The overview of Yadribby-Py is found here:
+
+- Shigeru Chiba, Foreign language interfaces by code migration, Proc. of the 18th ACM SIGPLAN International Conference on Generative Programming: Concepts and Experiences (GPCE 2019), pp. 1-13, ACM, 2019.
+
 The idea of the reification provided by Yadriggy was proposed here:
 
 - Shigeru Chiba, YungYu Zhuang, Maximilian Scherr, "Deeply Reifying
